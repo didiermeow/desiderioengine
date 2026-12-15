@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://d3s8xhwe54knk"]
+
+[ext_resource type="Script" uid="uid://bi15vwfvkgreb" path="res://scenescripts/gameplay.gd" id="1_7biu0"]
+[ext_resource type="Texture2D" uid="uid://cdbudrwstnxm0" path="res://assets/images/hud/healthBar.png" id="2_00tan"]
+[ext_resource type="Texture2D" uid="uid://dxw5k7v06108w" path="res://assets/images/icons/face.png" id="3_ct7aa"]
+[ext_resource type="Texture2D" uid="uid://xw56e3s2dfbh" path="res://assets/images/icons/bf.png" id="4_ocj2s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i81ie"]
+atlas = ExtResource("3_ct7aa")
+region = Rect2(0, 0, 150, 0)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_din8e"]
+atlas = ExtResource("4_ocj2s")
+region = Rect2(0, 0, 150, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fbwmm"]
+font_size = 26
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 3
+shadow_color = Color(0, 0, 0, 0.24705882)
+
+[node name="Node2D" type="Node2D" unique_id=1290801485]
+script = ExtResource("1_7biu0")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=540549064]
+
+[node name="Control" type="Control" parent="HUD" unique_id=1901738042]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Stats" type="VBoxContainer" parent="HUD/Control" unique_id=553138441]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.83300006
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 0.2399292
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Health" type="CenterContainer" parent="HUD/Control/Stats" unique_id=712807116]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD/Control/Stats/Health" unique_id=169052319]
+layout_mode = 2
+size_flags_vertical = 3
+value = 50.0
+fill_mode = 1
+texture_under = ExtResource("2_00tan")
+texture_progress = ExtResource("2_00tan")
+tint_under = Color(1, 0, 0, 1)
+tint_progress = Color(0, 1, 0, 1)
+
+[node name="Icons" type="HBoxContainer" parent="HUD/Control/Stats/Health/HealthBar" unique_id=846774892]
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = 1.0
+offset_bottom = -0.005004883
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Dad" type="TextureRect" parent="HUD/Control/Stats/Health/HealthBar/Icons" unique_id=1972959363]
+layout_mode = 2
+texture = SubResource("AtlasTexture_i81ie")
+
+[node name="Bf" type="TextureRect" parent="HUD/Control/Stats/Health/HealthBar/Icons" unique_id=658597727]
+layout_mode = 2
+texture = SubResource("AtlasTexture_din8e")
+flip_h = true
+
+[node name="Score" type="HBoxContainer" parent="HUD/Control/Stats" unique_id=1093532753]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="ScoreLabel" type="Label" parent="HUD/Control/Stats/Score" unique_id=1964945879]
+layout_mode = 2
+text = "Score: "
+label_settings = SubResource("LabelSettings_fbwmm")
+
+[node name="ScoreCount" type="Label" parent="HUD/Control/Stats/Score" unique_id=672289965]
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_fbwmm")
+
+[node name="Separator1" type="Label" parent="HUD/Control/Stats/Score" unique_id=1147280103]
+layout_mode = 2
+text = "|"
+label_settings = SubResource("LabelSettings_fbwmm")
+
+[node name="MissLabel" type="Label" parent="HUD/Control/Stats/Score" unique_id=689591025]
+layout_mode = 2
+text = "Missed: "
+label_settings = SubResource("LabelSettings_fbwmm")
+
+[node name="MissCount" type="Label" parent="HUD/Control/Stats/Score" unique_id=1017232555]
+layout_mode = 2
+text = "0"
+label_settings = SubResource("LabelSettings_fbwmm")
+
+[node name="Separator2" type="Label" parent="HUD/Control/Stats/Score" unique_id=1977593724]
+layout_mode = 2
+text = "|"
+label_settings = SubResource("LabelSettings_fbwmm")
+
+[node name="HUDNotes" type="CanvasLayer" parent="." unique_id=273288708]
+
+[node name="Node2D" type="Node2D" parent="HUDNotes" unique_id=1865454193]
